@@ -1,7 +1,7 @@
 \documentclass[12pt]{article}
 \usepackage{graphicx} % Required for inserting images
 
-\title{Como elegir una arquitectura de software}
+\title{Ciberseguridad, seguridad informática y seguridad de la información}
 \author{EDWARD ALEXANDER AGUILAR FLORES}
 \date{August 2025}
 
@@ -22,7 +22,7 @@
 % TÍTULO 
 \begin{center}
 \setlength{\baselineskip}{14pt} 
-\textbf{\uppercase{COMO ELEGIR UNA ARQUITECTURA DE SOFTWARE}} \\[0.3ex]
+\textbf{\uppercase{CIBERSEGURIDAD, SEGURIDAD INFORMÁTICA Y DE INFORMACIÓN}} \\[0.3ex]
 \textit{E. A. Aguilar Flores} \\[0.3ex]
 7690-21-7651\textit{ Universidad Mariano Gálvez \\[0.3ex]
 Seminario de tecnologías de información} \\[0.3ex]
@@ -32,112 +32,96 @@ eaguilarf1@miumg.edu.gt \\
 
 % RESUMEN
 \section*{Resumen}
-El presente trabajo tiene como objetivo analizar y aplicar criterios para seleccionar la arquitectura más adecuada según el tipo de aplicación a desarrollar. A partir de una revisión detallada de las opciones arquitectónicas más utilizadas, se desarrolla un análisis y para establecer lineamientos prácticos que pueden servir de guía en proyectos reales. Se identifica arquitecturas existentes como monolítica, en capas, orientada a servicios, microservicios, basada en eventos y serverless, valorando su aplicabilidad según el contexto del sistema. Se elaboró un marco de referencia claro para tomar decisiones informadas sobre diseño estructural de software. Se sabe que no existe una arquitectura universal, sino que su elección debe basarse en el análisis específico de factores como el tamaño del proyecto, los recursos disponibles, el equipo de trabajo y los requisitos de escalabilidad. La reflexión realizada permite comprender de forma más profunda las implicaciones técnicas y estratégicas que conlleva esta decisión, fomentando así un criterio profesional fundamentado para futuros desarrollos.
+En la actualidad, debido al crecimiento de la tecnología y la conectividad, la protección de los datos se ha vuelto un pilar fundamental para el desarrollo seguro de las organizaciones y de la sociedad en general. Sin embargo, dentro de este contexto hay algunos conceptos que se pueden llegar a confundir y usarse como sinónimos, estos son la seguridad de la información, seguridad informática y ciberseguridad. Cada uno de estos temas, aunque comparte un objetivo en común que es resguardar la confidencialidad, integridad y disponibilidad de los activos, cada tienen uno tiene un significado diferente y es importante saber diferenciarlos.
+Es por eso que este trabajo analiza las diferencias y puntos las posibles similitudes que puedan existir entre estos temas, así como también se revisan algunos estándares internacionales como ISO 27001, ISO 27032 y el NIST Cybersecurity Framework, para mostrar cómo su integración forma una estrategia clave frente a las amenazas digitales actuales.
 
 
 % PALABRAS CLAVE
-\section*{Palabras claves:} Arquitectura, Microservicios, Monolítica, Serverless, Escalabilidad, Mantenibilidad, Rendimiento, Despliegue, Modularidad, Interoperabilidad
+\section*{Palabras claves:} Ciberseguridad, informática, seguridad, información, confidencialidad, integridad, disponibilidad, riesgos, infraestructura, amenazas, ISO, organizacional, datos
 
 
 % DESARROLLO DEL TEMA
 \section*{Desarrollo del tema}
-La arquitectura de una aplicación es el diseño estructural que define cómo se organizan, comunican y operan los componentes internos de un sistema. Es como el plano de construcción de un software: determina cómo se divide la lógica, cómo se conectan los módulos, cómo se escalan los servicios y cómo se mantienen a lo largo del tiempo.
 
-\subsection*{¿Por qué es importante elegir la arquitectura correcta?}
-
-La elección de una arquitectura impacta directamente en los elementos que se explican a continuación pero también puede causar reestructuraciones costosas o fracasos técnicos a futuro:
+\subsection*{Seguridad de la información}
+\textbf{}
+Podríamos decir que este es el concepto más amplio dentro de este contexto, ya que se enfoca en la protección de los datos en cualquier formato o medio como puede ser físico, digital o incluso verbal. Su objetivo central es garantizar los principios de confidencialidad, integridad y disponibilidad, asegurando que la información solo sea accesible para quienes tienen autorización, que no sea alterada de forma indebida y que esté disponible cuando se requiera.
 
 \textbf{}
 
-*Escalabilidad: Capacidad del sistema para manejar más usuarios o datos.
+\textbf{}
+Este enfoque es importante en entornos organizacionales, donde la información es uno de los principales activos estratégicos. Para gestionarla, se recurre a marcos normativos como la ISO 27001, que establece requisitos para la implementación de un sistema de gestión de seguridad de la información, y la ISO 27002, que orienta sobre controles específicos como la gestión de accesos, criptografía, seguridad física y continuidad del negocio. En este sentido, la seguridad de la información no se limita a lo tecnológico, sino que involucra procesos, políticas y personas, integrándose en la gestión de riesgos corporativos.
+\textbf{}
 
-*Mantenibilidad: Facilidad para hacer mejoras o correcciones.
+\subsection*{Seguridad informática}
 
-*Desempeño: Eficiencia en tiempo de respuesta y consumo de recursos.
-
-*Costos: Recursos requeridos para desarrollo, pruebas, despliegue y mantenimiento.
-
-*Tiempo de desarrollo: Qué tan rápido puede completarse el sistema.
-
-
-\subsection*{Tipos de arquitecturas comunes y usos}
-
-\textbf{Arquitectura monolítica}  
-Consiste en un solo bloque de código donde todos los componentes están integrados. Es adecuada para aplicaciones pequeñas o prototipos por su simplicidad, pero se vuelve difícil de mantener y escalar conforme crece el sistema.
+\textbf{}  
+Se centra en la protección de los sistemas y equipos computacionales, abarcando tanto hardware como software. Su campo de trabajo es más restringido que el de la seguridad de la información, pero resulta indispensable para asegurar la operatividad de los sistemas tecnológicos que soportan los procesos de una organización.
 
 \textbf{}
 
-\textbf{Arquitectura en capas} Organiza el software en niveles como presentación, lógica y acceso a datos. Facilita el mantenimiento y la reutilización del código, siendo ideal para aplicaciones empresariales bien estructuradas.
+\textbf{}
+Entre sus principales objetivos esta la prevención de accesos no autorizados, la detección de intrusiones, el control de vulnerabilidades en sistemas operativos y aplicaciones, así como la implementación de medidas como antivirus, firewalls, sistemas de detección de intrusos, parches de seguridad, cifrado y copias de respaldo.
 
 \textbf{}
 
-\textbf{Arquitectura orientada a servicios}  
-Divide el sistema en servicios independientes que se comunican mediante protocolos estándar. Es útil para integrar plataformas diferentes en entornos corporativos complejos.
+\textbf{}  
+Este concepto surge antes que la ciberseguridad, como una evolución del interés por proteger los sistemas informáticos a medida que se volvían más críticos en las operaciones diarias. Actualmente, su aplicación sigue siendo importante, especialmente en la protección de infraestructuras locales, servidores, estaciones de trabajo y dispositivos de almacenamiento. A diferencia de la seguridad de la información, su enfoque es más técnico y menos organizacional, aunque ambas áreas se complementan de manera estrecha.
 
 \textbf{}
 
-\textbf{Arquitectura de microservicios}  
-Fragmenta la aplicación en servicios pequeños y autónomos que se despliegan por separado. Permite escalabilidad y flexibilidad, aunque requiere una infraestructura más compleja.
+\subsection*{Ciberseguridad}
+
+\textbf{}
+Este es un campo más reciente y especializado, enfocado en la protección del ciberespacio, es decir redes, sistemas interconectados, servicios en línea, aplicaciones en la nube e infraestructuras críticas conectadas a Internet. Su objetivo principal es garantizar la resiliencia frente a amenazas digitales, que evolucionan constantemente y que pueden tener un impacto global en cuestión de segundos.
 
 \textbf{}
 
-\textbf{Arquitectura basada en eventos}
-Utiliza comunicación asincrónica entre componentes a través de eventos, lo que la hace ideal para aplicaciones en tiempo real. 
+\textbf{}  
+Dentro de este ámbito se abordan riesgos como el cibercrimen, el hacktivismo, el espionaje digital, los ataques de denegación de servicio, el ransomware y el phishing, entre otros. Para enfrentar estas amenazas se utilizan marcos como la ISO 27032, que ofrece reglas específicas en materia de ciberseguridad, y el NIST Cybersecurity Framework, que orienta a las organizaciones en la identificación, protección, detección, respuesta y recuperación frente a incidentes.
 
 \textbf{}
 
-\textbf{Arquitectura serverless}  
-Ejecuta funciones bajo demanda en la nube sin gestionar servidores. Es rentable para aplicaciones con cargas variables, aunque ofrece menos control sobre la infraestructura.
-
-\subsection*{Criterios para elegir la arquitectura de una aplicación}
-
-\textbf{Tamaño y complejidad del proyecto} Proyectos pequeños o simples pueden desarrollarse fácilmente con una arquitectura monolítica. En cambio, sistemas complejos que manejan múltiples módulos o funcionalidades independientes requieren arquitecturas más estructuradas, como microservicios o en capas.
+\textbf{}  
+La ciberseguridad no solo implica la adopción de tecnologías avanzadas, sino también la cooperación entre gobiernos, empresas y ciudadanos para generar entornos digitales confiables. Además, se relaciona directamente con la protección de infraestructuras críticas como la energía, salud, finanzas, transporte y cuya interrupción puede comprometer la estabilidad social y económica de un país.
 
 \textbf{}
-
-\textbf{Experiencia del equipo de desarrollo}  
-La arquitectura seleccionada debe estar alineada con las capacidades del equipo. Si no se tiene experiencia en sistemas distribuidos o gestión de infraestructura, es preferible optar por una arquitectura más sencilla que pueda ser mantenida correctamente.
-
-\textbf{}
-
-\textbf{Escalabilidad y rendimiento esperado}  
-Si la aplicación se espera que crezca en cantidad de usuarios o datos, es fundamental adoptar una arquitectura escalable como microservicios, eventos o serverless. Si el uso será constante y predecible, una estructura más simple puede ser suficiente.
-
-\textbf{}
-
-\textbf{Frecuencia de actualizaciones y despliegues}  
-Las aplicaciones que cambian o se actualizan con frecuencia se benefician de arquitecturas que permiten desplegar módulos de forma independiente. Por el contrario, para sistemas más estables o con cambios ocasionales, una arquitectura monolítica es más práctica.
-
-\textbf{}
-
-\textbf{Recursos económicos y técnicos disponibles}  
-Algunas arquitecturas requieren mayor inversión en herramientas de automatización, monitoreo y servicios en la nube. Cuando el presupuesto es limitado, es recomendable optar por modelos más tradicionales como la arquitectura en capas o monolítica bien organizada.
-
-\textbf{}
-
-\textbf{Tipo de aplicación y dispositivos objetivo}  
-Dependiendo del tipo de aplicación como web, móvil, API, se pueden preferir diferentes arquitecturas. Por ejemplo, para backends móviles o sistemas con tráfico variable, serverless puede ser una opción eficiente. En cambio, sistemas empresariales complejos funcionan mejor con arquitecturas en capas.
-
-
 
 % OBSERVACIONES Y COMENTARIOS
 \section*{Observaciones y comentarios}
-Es común que se elijan arquitecturas por moda y no por conveniencia. La tendencia hacia microservicios ha llevado a implementaciones innecesarias y complejas.La elecciónn de una arquitectura debe ser por un análisis tecnico, no a presiones externas o la más usada.
+Se sabe que en muchos entornos académicos y laborales los términos ciberseguridad, seguridad informática y seguridad de la información suelen usarse de forma indistinta, lo que genera confusiones al momento de diseñar estrategias de protección. Esta falta de conocimiento puede resultar en políticas incompletas o en la implementación de medidas técnicas que no responden realmente a los riesgos que se presentan. Es por eso que es muy importante saber diferenciar los alcances de cada tema y comprender cómo funcionan en un mismo sistema organizacional.
 
 
 % CONCLUSIONES
 \section*{Conclusiones}
-Elegir la arquitectura adecuada depende del tipo y contexto de la aplicación. Si el proyecto es simple, una arquitectura monolítica puede ser suficiente; en cambio, sistemas complejos requieren estructuras escalables como microservicios. La experiencia del equipo es clave, ya que soluciones distribuidas demandan mayor conocimiento técnico. También se debe considerar si la aplicación necesita escalar, actualizarse con frecuencia o adaptarse a distintos dispositivos. Por último, el presupuesto disponible influye en la viabilidad de arquitecturas más avanzadas como serverless o en eventos, mientras que modelos más clásicos como en capas siguen siendo eficientes en muchos casos.
+\textbf{}
+La seguridad de la información, la seguridad informática y la ciberseguridad no son conceptos iguales, sino disciplinas complementarias que deben aplicarse de forma integrada para garantizar una protección completa.
 
+\textbf{}
+
+\textbf{}
+Muchas organizaciones suelen priorizar los aspectos técnicos, descuidando la gestión estratégica y la cultura organizacional, lo cual puede generar vulnerabilidades críticas.
+
+\textbf{}
+
+\textbf{}
+El factor humano es uno de los puntos más débiles en materia de seguridad, por lo que la capacitación de los usuarios resulta tan importantes como la implementación de tecnologías avanzadas.
+
+\textbf{}
+
+\textbf{}
+Una estrategia de protección efectiva debe equilibrar políticas, herramientas técnicas y educación, entendiendo la seguridad como un proceso continuo que involucra a todos los niveles de la organización.
+\textbf{}
 
 
 % BIBLIOGRAFÍA
 \section*{E‑grafía}
 \begin{itemize}
-  \item Kumar, Y. (2025, 6 de agosto).Cómo elegir la arquitectura de software adecuada: una guía técnica detallada.*Medium*  https://python.plainenglish.io/choosing-the-right-software-architecture-a-detailed-technical-guide-ad362367000c
-  \item Arizbé, K. (2023, 27 de noviembre). Arquitectura de software: ¿Qué es y qué tipos hay? *Gluo*. https://www.gluo.mx/blog/arquitectura-de-software-que-es-y-que-tipos-hay
-  \item AppMaster. (2023, 18 de agosto). Cómo elegir la arquitectura de software adecuada para su proyecto. *AppMaster (blog)*. https://appmaster.io/es/blog/como-elegir-la-arquitectura-de-software
+  \item Amazon Web Services. (s. f.). ¿Qué es la ciberseguridad? AWS. https://aws.amazon.com/es/what-is/cybersecurity/ 
+  \item Fortinet. (s. f.). ¿Qué es la ciberseguridad? Fortinet Cyberglossary. https://www.fortinet.com/lat/resources/cyberglossary/what-is-cybersecurity 
+  \item Microsoft. (s. f.). ¿Qué es la seguridad de la información (InfoSec)? Microsoft Security. https://www.microsoft.com/es-es/security/business/security-101/what-is-information-security-infosec
+  \item PMG-SSI. (2021, 3 de marzo). ¿Qué es la seguridad de la información y cuántos tipos hay? PMG-SSI. https://www.pmg-ssi.com/2021/03/que-es-la-seguridad-de-la-informacion-y-cuantos-tipos-hay/
+  \item Universidad de Cataluña. (s. f.). Seguridad informática: La importancia y lo que debe saber. UCatalunya Blog. https://www.ucatalunya.edu.co/blog/seguridad-informatica-la-importancia-y-lo-que-debe-saber
+  \item IBM. (s. f.). Seguridad informática (IT Security). IBM Think. https://www.ibm.com/mx-es/think/topics/it-security
 \end{itemize}
-
-
 \end{document}
